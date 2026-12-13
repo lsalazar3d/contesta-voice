@@ -1,0 +1,20 @@
+{
+  "name": "contesta-voice",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Contesta: a bilingual (English/Spanish) AI phone receptionist for home-service contractors, built on Twilio Conversation Relay.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "build:static": "node scripts/build-static.mjs",
+    "build:worker": "npm run build:static && node scripts/build-worker.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

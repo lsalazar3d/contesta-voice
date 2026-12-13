@@ -1,0 +1,26 @@
+# Render Blueprint: one free Node web service (HTTP + WebSocket on the same port).
+services:
+  - type: web
+    name: contesta-voice
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_PHONE_NUMBER
+        sync: false
+      - key: CONTRACTOR_PHONE
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CR_LANGUAGE_MODE
+        value: switch

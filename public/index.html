@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contesta · Bilingual AI receptionist for home-service pros</title>
+  <meta name="description" content="Contesta answers the phone in English or Spanish, triages emergencies, books the job with conflict checks, and texts the contractor. Built on Twilio Conversation Relay." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="/favicon.svg" alt="" width="34" height="34" />
+      <div>
+        <h1>Contesta</h1>
+        <p class="tag">Bilingual AI receptionist for plumbers, HVAC, electricians and landscapers</p>
+      </div>
+    </div>
+    <div class="badges" id="badges"></div>
+  </header>
+
+  <section class="hero">
+    <p><strong>Try it right here.</strong> Start a call, type or speak (English or Spanish, switch any time). On a real phone line the same engine runs behind Twilio Conversation Relay.</p>
+    <p class="dial" id="dial" hidden></p>
+    <p class="biz" id="biz"></p>
+  </section>
+
+  <main class="grid">
+    <section class="card phone" aria-label="Call simulator">
+      <div class="phone-head">
+        <div>
+          <h2>Call simulator</h2>
+          <p class="status" id="status">Idle</p>
+        </div>
+        <div class="phone-actions">
+          <button class="btn primary" id="startBtn">Start call</button>
+          <button class="btn danger" id="hangBtn" disabled>Hang up</button>
+        </div>
+      </div>
+      <div class="scenarios">
+        <span>Quick demos:</span>
+        <button class="chip" data-scenario="english">English booking</button>
+        <button class="chip" data-scenario="spanish">Spanish emergency</button>
+        <button class="chip" data-scenario="switch">Switches mid-call</button>
+        <button class="chip" data-scenario="busy">Busy slot → alternative</button>
+      </div>
+      <div class="convo" id="convo" aria-live="polite"></div>
+      <form class="composer" id="composer">
+        <button type="button" class="btn icon" id="micBtn" title="Speak (uses your browser's speech recognition)" aria-label="Speak">🎙️</button>
+        <input id="input" autocomplete="off" placeholder="Say something… e.g. “my water heater is leaking”" disabled />
+        <button class="btn primary" id="sendBtn" disabled>Send</button>
+      </form>
+      <div class="phone-foot">
+        <label><input type="checkbox" id="voiceToggle" checked /> Speak replies aloud</label>
+        <label>Mic language <select id="micLang"><option value="auto">Follow call</option><option value="en-US">English</option><option value="es-US">Español</option></select></label>
+      </div>
+      <div class="slots" id="slots"></div>
+    </section>
+
+    <section class="side">
+      <div class="stats" id="stats"></div>
+      <div class="card">
+        <div class="card-head"><h2>Emergency alerts</h2></div>
+        <ul class="list" id="alerts"></ul>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Booked jobs</h2><span class="hint">1 crew per window · conflicts are checked before booking</span></div>
+        <div class="table-wrap"><table id="jobs"><thead><tr><th>Code</th><th>When</th><th>Customer</th><th>Job</th><th>Lang</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>SMS to contractor</h2><span class="hint" id="smsHint"></span></div>
+        <ul class="list sms" id="sms"></ul>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Calls &amp; transcripts</h2><button class="btn ghost small" id="resetBtn">Reset demo data</button></div>
+        <ul class="list calls" id="calls"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Contesta is a hackathon project by AI Machine Solutions LLC. The business shown is a fictional demo. Built with Twilio Conversation Relay, Twilio Messaging and Node.js.</p>
+  </footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
